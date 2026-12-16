@@ -51,3 +51,12 @@ test('Light atlas is complete and in bounds', () => {
     assert.ok(uv.array.every((x) => x >= 0 && x <= 1))
   }
 })
+
+test('GitHub Pages serves a self-contained production entry', async () => {
+  const { readFileSync } = await import('node:fs')
+  const html = readFileSync('index.html', 'utf8')
+  assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]+(?:src|href)="(?!data:)/i)
+  assert.ok(html.includes('<style>'))
+  assert.ok(html.includes('window.houseImages='))
+  assert.ok(html.includes('"maps/light.webp":"data:image/webp;base64,'))
+})

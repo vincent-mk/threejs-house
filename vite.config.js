@@ -47,9 +47,13 @@ function standaloneViewer() {
 }
 
 export default defineConfig({
+  root: 'src',
+  publicDir: '../public',
   base: './',
   plugins: [standaloneViewer()],
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     copyPublicDir: false,
     cssCodeSplit: false,
     modulePreload: false,

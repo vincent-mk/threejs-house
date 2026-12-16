@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node --input-type=module -e \"import { copyFileSync } from 'node:fs'; copyFileSync('dist/index.html', 'index.html')\"",
     "preview": "vite preview",
     "test": "node test/house.test.js",
     "bake": "node tools/export.js && g++ -O3 -march=native -std=c++17 -fopenmp tools/bake.cpp -o .bake/trace -l:libembree4.so.4 && .bake/trace && python3 tools/pack.py"

@@ -1,5 +1,7 @@
 # 栖木雅居 · Three.js 样板房
 
+[打开线上样板房](https://vincent-mk.github.io/threejs-house/)
+
 可自由行走的 WebGL 2 样板房。打开页面后从客厅看向餐厅和厨房，沿电视柜一侧向前走就能进入餐厅。点击右下角的户型图，可直接前往三间卧室、书房、两个卫生间、阳台和玄关等共 11 个点位。
 
 ![客厅实机画面](docs/living.jpg)
@@ -33,9 +35,9 @@ npm run build
 npm run preview
 ```
 
-构建会生成单文件 `dist/index.html`，已内嵌 CSS、JavaScript、缩略图和全部贴图。只需将这一个文件上传到静态 HTTP 服务，可放在域名根目录或 `/threejs-house/` 子目录。仓库根目录的 `index.html` 是开发入口，不能单独用作发布包。手机请使用支持 WebGL 2 的浏览器访问，部分文件预览器不执行 JavaScript。
+GitHub Pages 从 `main` 分支的仓库根目录发布。请编辑开发入口 `src/index.html` 和对应源码。执行 `npm run build` 时，Vite 生成 `dist/index.html`，随后 `postbuild` 将其复制到仓库根目录。提交源码时一并提交生成的根目录 `index.html`，推送到 `main` 后 GitHub Pages 会更新。
 
-使用 GitHub Pages 时，可在仓库的 Pages 设置中选择 GitHub Actions，使用官方静态站点工作流，在上传前运行 `npm ci` 和 `npm run build`，上传目录设为 `dist`。无需后端或外部贴图服务。
+发布页内嵌 CSS、JavaScript、缩略图和全部贴图。也可将单文件 `dist/index.html` 上传到其他静态 HTTP 服务。手机请使用支持 WebGL 2 的浏览器访问，部分文件预览器不执行 JavaScript。
 
 ## 工程结构
 

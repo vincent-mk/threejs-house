@@ -1,0 +1,19 @@
+{
+  "name": "threejs-house",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/house.test.js",
+    "bake": "node tools/export.js && g++ -O3 -march=native -std=c++17 -fopenmp tools/bake.cpp -o .bake/trace -l:libembree4.so.4 && .bake/trace && python3 tools/pack.py"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}

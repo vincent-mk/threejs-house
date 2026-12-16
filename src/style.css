@@ -1,0 +1,582 @@
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  color: #fff;
+  --border: 1px solid #ffffff4d;
+  --glass: rgba(31, 28, 24, 0.48);
+  --edge: clamp(20px, 3.15vw, 58px);
+  --bottom: max(env(safe-area-inset-bottom), clamp(23px, 4.3vh, 50px));
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: #433a2e;
+  overflow: hidden;
+  user-select: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#house,
+.shade,
+#loading,
+#cover {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#house {
+  touch-action: none;
+  cursor: grab;
+}
+#house:active {
+  cursor: grabbing;
+}
+.shade {
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(25, 17, 10, 0.38),
+    transparent 21%,
+    transparent 68%,
+    rgba(19, 14, 9, 0.42)
+  );
+}
+#cover {
+  opacity: 0;
+  pointer-events: none;
+  background: #291f19;
+  transition: opacity 0.22s;
+}
+#cover.show {
+  opacity: 1;
+}
+header {
+  position: fixed;
+  inset: max(env(safe-area-inset-top), 30px) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-shadow: 0 1px 10px #0003;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.6;
+  filter: drop-shadow(0px 1px 6px #0002);
+}
+h1 {
+  font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0;
+}
+.brand p {
+  margin: 7px 0 0;
+  font: 500 10px/1.2 Arial;
+  letter-spacing: 0.225em;
+}
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(19px) saturate(0.94);
+  border: var(--border);
+  box-shadow: 0 3px 16px #190e0414;
+  -webkit-backdrop-filter: blur(19px) saturate(0.94);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  pointer-events: auto;
+}
+.round,
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  height: 46px;
+  min-width: 46px;
+}
+.pill {
+  gap: 9px;
+  padding: 0 19px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.pill svg {
+  width: 19px;
+  height: 19px;
+}
+#tour[aria-pressed='true'] {
+  background: #fff;
+  color: #352a20;
+}
+#joystick {
+  position: fixed;
+  bottom: var(--bottom);
+  left: var(--edge);
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: move;
+  background: #33292155;
+  box-shadow:
+    inset 0 0 24px #fff1,
+    0 3px 18px #24170014;
+  border-color: #ffffff8c;
+}
+#joystick svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke-width: 2.1;
+}
+#knob {
+  position: absolute;
+  left: 32%;
+  top: 32%;
+  width: 36%;
+  height: 36%;
+  background: linear-gradient(145deg, #fff8, #fff3);
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px #0002;
+}
+#planButton {
+  position: fixed;
+  right: var(--edge);
+  bottom: var(--bottom);
+  width: 159px;
+  height: 168px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(38, 34, 27, 0.51);
+}
+#planButton > .expand {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 15px;
+  height: 15px;
+}
+#planButton .plan {
+  width: 125px;
+  height: 131px;
+  margin-top: 5px;
+}
+.plan {
+  stroke: none;
+  fill: none;
+  overflow: visible;
+}
+.plan rect {
+  fill: currentColor;
+}
+#dock {
+  position: fixed;
+  left: 50%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  border-radius: 21px;
+  padding: 12px 5px;
+  --w: clamp(84px, 7.9vw, 116px);
+  --count: 5;
+  --gap: 10px;
+}
+#strip {
+  display: flex;
+  gap: var(--gap);
+  width: calc((var(--w) + var(--gap)) * var(--count) - var(--gap) + 8px);
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 4px;
+}
+#strip::-webkit-scrollbar {
+  display: none;
+}
+#strip button {
+  position: relative;
+  scroll-snap-align: start;
+  width: var(--w);
+  flex-shrink: 0;
+  aspect-ratio: 1.34;
+  overflow: hidden;
+  border-radius: 11px;
+}
+#strip button[aria-current='true'] {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+#strip img,
+#strip span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#strip span {
+  font-size: 14px;
+  letter-spacing: 0.11em;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px #0009;
+  display: grid;
+  align-items: end;
+  padding-bottom: 8px;
+  background: linear-gradient(#19100710 15%, #17100a22 37%, #1c1007af);
+}
+#strip button[aria-current='true'] span {
+  background: linear-gradient(transparent 30%, #23170aa6);
+}
+.arrow {
+  height: 50px;
+  width: 35px;
+  display: grid;
+  place-items: center;
+}
+.arrow svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+#walk {
+  display: none;
+  position: fixed;
+  width: 72px;
+  height: 38px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff3;
+  border: 2px solid #ffffffe3;
+  box-shadow:
+    0 2px 6px #25180424,
+    inset 0 0 5px #fff4;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 4px #0003);
+}
+#walk svg {
+  stroke-width: 3;
+  width: 29px;
+  height: 22px;
+}
+#walk:hover {
+  background: #fff7;
+}
+dialog {
+  border: var(--border);
+  border-radius: 25px;
+  padding: 26px 30px 30px;
+  width: min(92vw, 460px);
+  color: #fff;
+  background: rgba(42, 36, 31, 0.88);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 20px 100px #23190538;
+}
+dialog::backdrop {
+  background: #100c074a;
+}
+.dialogTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+.close {
+  border-radius: 100%;
+  background: #fff2;
+  padding: 8px;
+}
+#map {
+  width: min(92vw, 75vh, 610px);
+}
+#mapArea {
+  position: relative;
+  width: 94%;
+  margin: 22px auto 10px;
+}
+#mapArea .plan {
+  width: 100%;
+  height: auto;
+}
+#mapArea button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 8px;
+  font-size: clamp(12px, 2.1vmin, 15px);
+  white-space: nowrap;
+  border-radius: 8px;
+  background: #413a31ca;
+}
+#mapArea button[aria-current='true'] {
+  background: #f7dcad;
+  color: #302616;
+}
+#map small {
+  display: block;
+  text-align: center;
+  opacity: 0.75;
+  margin-top: 18px;
+  letter-spacing: 0.12em;
+}
+#guide dl {
+  margin: 20px 0 0;
+}
+#guide div.row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-top: 1px solid #fff2;
+  gap: 9px;
+}
+dt {
+  width: 82px;
+  font-size: 15px;
+}
+dd {
+  flex: 1;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+  color: #e9dfd4;
+}
+#loading {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #443529;
+  z-index: 10;
+  transition: opacity 0.5s;
+}
+#loading .logo {
+  margin: 0 auto 19px;
+  width: 56px;
+  height: 56px;
+}
+#loading p {
+  font-size: 14px;
+  letter-spacing: 0.15em;
+}
+#loading progress {
+  height: 3px;
+  border: none;
+  background: #fff2;
+  margin: 17px auto;
+  width: 180px;
+  accent-color: #fff;
+}
+#loading progress::-webkit-progress-bar {
+  background: #fff2;
+}
+#loading progress::-webkit-progress-value {
+  background: #fff;
+}
+#loading.ready {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .actions button:hover,
+  #planButton:hover,
+  .close:hover {
+    background-color: #231b12bb;
+  }
+  #strip button:hover img {
+    filter: brightness(1.18);
+  }
+  #mapArea button:hover {
+    background: #e6d9c5;
+    color: #332719;
+  }
+  .arrow:hover {
+    transform: scale(1.2);
+  }
+}
+@media (max-width: 1040px) {
+  #dock {
+    --count: 4;
+  }
+  #planButton {
+    width: 130px;
+    height: 140px;
+  }
+  #planButton .plan {
+    width: 100px;
+    height: 108px;
+  }
+  #joystick {
+    width: 112px;
+    height: 112px;
+  }
+}
+@media (max-width: 850px) {
+  #dock {
+    --count: 3;
+  }
+}
+@media (max-width: 720px), (max-height: 520px) {
+  :root {
+    --edge: 17px;
+    --bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  header {
+    top: max(18px, env(safe-area-inset-top));
+  }
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 19px;
+  }
+  .brand p {
+    font-size: 7.5px;
+    margin-top: 5px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .round,
+  .pill {
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+  }
+  .pill span {
+    display: none;
+  }
+  .actions svg {
+    width: 18px;
+  }
+  #joystick {
+    width: 98px;
+    height: 98px;
+    bottom: calc(108px + var(--bottom));
+  }
+  #planButton {
+    width: 96px;
+    height: 100px;
+    bottom: calc(108px + var(--bottom));
+    border-radius: 13px;
+  }
+  #planButton .plan {
+    width: 72px;
+    height: 75px;
+  }
+  #planButton > .expand {
+    width: 11px;
+    height: 11px;
+    right: 6px;
+    top: 6px;
+  }
+  #dock {
+    padding: 7px 3px;
+    --count: 4;
+    --w: min(84px, calc((100vw - 114px) / 4));
+    --gap: 9px;
+    border-radius: 16px;
+  }
+  #strip button {
+    aspect-ratio: 1.11;
+    border-radius: 8px;
+  }
+  #strip span {
+    font-size: 12px;
+    padding-bottom: 5px;
+  }
+  .arrow {
+    width: 24px;
+  }
+  #walk {
+    width: 56px;
+    height: 30px;
+  }
+}
+@media (max-width: 365px) {
+  #dock {
+    --count: 3;
+    --w: 66px;
+  }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  #joystick,
+  #planButton {
+    bottom: var(--bottom);
+    width: 86px;
+    height: 86px;
+  }
+  #dock {
+    --count: 4;
+    --w: 64px;
+  }
+  #planButton .plan {
+    width: 65px;
+    height: 65px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+#strip {
+  position: relative;
+}

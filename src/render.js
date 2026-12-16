@@ -1,3 +1,4 @@
+import { imageUrl } from './images.js'
 import { Reflector } from 'three/addons/objects/Reflector.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -29,7 +30,7 @@ export async function createView(canvas, progress) {
   ]
   await Promise.all(
     names.map(async (name) => {
-      const t = (maps[name] = await loader.loadAsync('./maps/' + name + '.webp'))
+      const t = (maps[name] = await loader.loadAsync(imageUrl('maps/' + name + '.webp')))
       t.colorSpace = T.SRGBColorSpace
       if (name === 'light') {
         t.channel = 1
@@ -110,7 +111,7 @@ export async function createView(canvas, progress) {
   }
   resize()
   // The packed PMREM is captured at (1.41, 1.51, 8.43) in the lounge.
-  const env = await loader.loadAsync('./maps/probe.png')
+  const env = await loader.loadAsync(imageUrl('maps/probe.png'))
   env.mapping = T.CubeUVReflectionMapping
   env.colorSpace = T.SRGBColorSpace
   env.flipY = false

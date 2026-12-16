@@ -580,3 +580,12 @@ dd {
 #strip {
   position: relative;
 }
+#loading p,
+#loading noscript {
+  max-width: min(80vw, 400px);
+  line-height: 1.8;
+}
+#reload {
+  justify-self: center;
+  margin-top: 12px;
+}

@@ -14,6 +14,18 @@
       <h1>栖木雅居</h1>
       <progress max="1" value=".04"></progress>
       <p>正在载入三维空间</p>
+      <button id="reload" class="glass pill" hidden>重新加载</button>
+      <noscript>请在启用 JavaScript 的浏览器中打开此页面。</noscript>
+      <script>
+        const retry = document.getElementById('reload')
+        retry.onclick = () => location.reload()
+        window.setTimeout(() => {
+          const panel = document.getElementById('loading')
+          if (!panel || !retry.hidden || panel.classList.contains('ready')) return
+          panel.querySelector('p').textContent = '载入时间较长，可重试或用 Safari、Chrome 打开'
+          retry.hidden = false
+        }, 35000)
+      </script>
     </div>
     <canvas id="house" aria-label="三维样板间，拖动环视，点击地面行走"></canvas>
     <div id="cover"></div>

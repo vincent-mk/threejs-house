@@ -33,7 +33,9 @@ npm run build
 npm run preview
 ```
 
-将 `dist/` 内的所有文件部署到静态 HTTP 服务。Vite 使用相对路径，可部署在域名根目录或 `/threejs-house/` 子目录。使用 GitHub Pages 时，可在仓库的 Pages 设置中选择 GitHub Actions，使用官方静态站点工作流，在上传前运行 `npm ci` 和 `npm run build`，上传目录设为 `dist`。无需后端或外部贴图服务。
+构建会生成单文件 `dist/index.html`，已内嵌 CSS、JavaScript、缩略图和全部贴图。只需将这一个文件上传到静态 HTTP 服务，可放在域名根目录或 `/threejs-house/` 子目录。仓库根目录的 `index.html` 是开发入口，不能单独用作发布包。手机请使用支持 WebGL 2 的浏览器访问，部分文件预览器不执行 JavaScript。
+
+使用 GitHub Pages 时，可在仓库的 Pages 设置中选择 GitHub Actions，使用官方静态站点工作流，在上传前运行 `npm ci` 和 `npm run build`，上传目录设为 `dist`。无需后端或外部贴图服务。
 
 ## 工程结构
 

@@ -1,3 +1,4 @@
+import { imageUrl } from './images.js'
 import { rooms } from './model.js'
 
 const $ = (s) => document.querySelector(s)
@@ -68,7 +69,8 @@ export function controls(view, choose, stop) {
   const points = document.querySelectorAll('.location')
   const buttons = rooms.map(([name], i) => {
     const b = document.createElement('button')
-    b.innerHTML = '<img draggable="false" src="./rooms/' + i + '.webp" alt=""><span>' + name + '</span>'
+    b.innerHTML = '<img draggable="false" alt=""><span>' + name + '</span>'
+    b.querySelector('img').src = imageUrl('rooms/' + i + '.webp')
     b.onclick = () => choose(i)
     strip.append(b)
     const label = document.createElement('button')

@@ -18,7 +18,13 @@ const ray = new T.Raycaster(),
 const waypoint = new T.Vector3(1.087, 0.044, 7.59)
 
 async function start() {
-  const view = await createView(canvas, (value) => (loading.querySelector('progress').value = value * 0.93))
+  const status = loading.querySelector('p')
+  if (!window.WebGL2RenderingContext) throw new Error('WebGL 2 unavailable')
+  status.textContent = '正在初始化三维场景'
+  const view = await createView(canvas, (value) => {
+    loading.querySelector('progress').value = value * 0.93
+    status.textContent = value === 1 ? '正在渲染首帧' : '正在载入材质'
+  })
   const { camera, draw, visit } = view,
     rotation = camera.rotation,
     position = camera.position
@@ -255,6 +261,9 @@ async function start() {
 }
 start().catch((err) => {
   console.error(err)
-  loading.querySelector('p').textContent = '加载失败，请检查网络和 WebGL 2 支持后刷新页面'
+  loading.querySelector('p').textContent = /WebGL|context/i.test(err.message)
+    ? '无法启动 WebGL 2，请在 Safari 或 Chrome 中打开'
+    : '场景加载失败，请重试或换用其他浏览器'
+  $('#reload').hidden = false
   loading.querySelector('progress').remove()
 })
